@@ -49,6 +49,25 @@ Credits checked on 2026-11-05 against [`/v1/capabilities`](https://api.socialtoa
 
 100 credits is about 8 ordinary calls on RedNote: enough to try one or two real questions, not enough for bulk work.
 
+## Straight answers
+
+Prices are from the public price list on 2026-12-06 (price version `pv_7b126258bee4`, [socialtoai.com/pricing](https://socialtoai.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=xiaohongshu-mcp-20261206)). Dollars are at the $10 pack (300 credits per $1). Failed calls are free; a call that ran but found nothing is still charged.
+
+**Is there an MCP server that lets Claude read Xiaohongshu, Douyin and Weibo?**
+Yes. One address, `https://mcp.socialtoai.com/mcp`, covers RedNote, Douyin and Weibo in the same connection, along with other Chinese and global platforms. It reads public content only and needs no account on any of them. A RedNote search is 12 credits (about $0.04); a Weibo search or a page of Douyin or Weibo comments is 2 credits.
+
+**I don't write code. Can I still read RedNote and Douyin from an AI app?**
+Yes. In the Claude app or ChatGPT, add `https://mcp.socialtoai.com/mcp` as a custom connector, sign in to SocialToAI with an email code, then ask in plain words, for example "What are people on Xiaohongshu saying about camping coffee?". There is no key to copy and nothing to install. Steps for each app: [socialtoai.com/mcp/xiaohongshu](https://socialtoai.com/mcp/xiaohongshu/?utm_source=github&utm_medium=repo&utm_campaign=xiaohongshu-mcp-20261206).
+
+**How do I export the comments on a RedNote note?**
+Give your AI the note link and ask it to read the comments and put them in a table. Each `xiaohongshu.comments` call returns one page and costs 12 credits (about $0.04); replies under a comment come the same way with `reply_of`.
+
+**Can it turn a Douyin video into a transcript?**
+Yes. `douyin.transcript` is 13 credits (about $0.04) per video. The same exists for RedNote (`xiaohongshu.transcript`, 24 credits), Weibo (`weibo.transcript`, 13) and Bilibili (`bilibili.transcript`, 14).
+
+**Is there one API for several Chinese platforms at once?**
+Yes. The same key and the same MCP address reach Xiaohongshu, Douyin, Weibo, Bilibili, Zhihu, Kuaishou, WeChat articles and WeChat Channels. Ask for the same topic across platforms in one request and the AI makes one call per platform; each call is priced as listed.
+
 ## A recorded answer
 
 Recorded on the live service on 2026-10-18; the whole run is on [the guide page](https://socialtoai.com/docs/guides/read-xiaohongshu-notes-on-a-topic/?utm_source=github&utm_medium=repo&utm_campaign=xiaohongshu-mcp-20261106).
